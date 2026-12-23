@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import Layout from './components/Layout';
 import HomeDashboard from './pages/HomeDashboard';
+import MindMapPage from './pages/MindMapPage';
 import LibraryPage from './pages/LibraryPage';
 import PracticePage from './pages/PracticePage';
 import FlashcardsPage from './pages/FlashcardsPage';
@@ -9,6 +10,7 @@ import { useLocalProgress } from './hooks/useLocalProgress';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
+  const [flashcardModule, setFlashcardModule] = useState('all');
   const {
     state,
     setExamDate,
@@ -47,6 +49,16 @@ export default function App() {
         />
       )}
 
+      {activeTab === 'mindmap' && (
+        <MindMapPage
+          topicMastery={state.topicMastery}
+          onJumpToFlashcards={(modId) => {
+            setFlashcardModule(modId);
+            setActiveTab('flashcards');
+          }}
+        />
+      )}
+
       {activeTab === 'library' && (
         <LibraryPage
           readPdfs={state.readPdfs}
@@ -67,6 +79,7 @@ export default function App() {
         <FlashcardsPage
           topicMastery={state.topicMastery}
           onSetMastery={setTopicMastery}
+          initialModule={flashcardModule}
         />
       )}
 

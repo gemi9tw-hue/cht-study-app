@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   LayoutDashboard,
+  GitFork,
   BookOpenText,
   FileCheck2,
   Layers,
@@ -10,9 +11,10 @@ import {
 
 const NAV_ITEMS = [
   { id: 'home', label: '8 週備考總覽', shortLabel: '首頁', icon: LayoutDashboard },
+  { id: 'mindmap', label: '全書心智總覽圖', shortLabel: '心智圖', icon: GitFork },
   { id: 'library', label: 'PDF 教材閱讀區', shortLabel: '教材', icon: BookOpenText },
   { id: 'practice', label: '考古題練習區', shortLabel: '測驗', icon: FileCheck2 },
-  { id: 'flashcards', label: '68 考點閃卡', shortLabel: '閃卡', icon: Layers },
+  { id: 'flashcards', label: '68 考點圖解閃卡', shortLabel: '閃卡', icon: Layers },
   { id: 'cheatsheet', label: '十大對決與數字', shortLabel: '速查', icon: Scale },
 ];
 

@@ -1,11 +1,22 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { RotateCw, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { MODULES, TOPICS } from '../data/topics';
+import TopicDiagram from '../components/TopicDiagram';
 
-export default function FlashcardsPage({ topicMastery, onSetMastery }) {
-  const [moduleFilter, setModuleFilter] = useState('all');
+export default function FlashcardsPage({
+  topicMastery,
+  onSetMastery,
+  initialModule = 'all',
+}) {
+  const [moduleFilter, setModuleFilter] = useState(initialModule);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
+
+  useEffect(() => {
+    setModuleFilter(initialModule);
+    setIndex(0);
+    setFlipped(false);
+  }, [initialModule]);
 
   const cards = useMemo(() => {
     return moduleFilter === 'all'
@@ -38,9 +49,9 @@ export default function FlashcardsPage({ topicMastery, onSetMastery }) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900">68 考點高頻閃卡組</h1>
+          <h1 className="text-2xl font-extrabold text-slate-900">68 考點圖解閃卡組</h1>
           <p className="text-sm text-slate-600 mt-1">
-            搭配 1-3-7-14 間隔複習法：先看題目在腦中口述關鍵字，再翻面核對陷阱與白話譬喻。
+            每張卡片均附概念圖解與核心脈絡，翻面即可對照架構圖、白話譬喻與命題陷阱。
           </p>
         </div>
         <div className="text-xs font-bold text-slate-600 bg-white px-3 py-1.5 rounded-xl border border-slate-200">
@@ -78,7 +89,7 @@ export default function FlashcardsPage({ topicMastery, onSetMastery }) {
 
       {/* 閃卡本體 */}
       {current && (
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 max-w-3xl mx-auto space-y-5">
+        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 max-w-3xl mx-auto space-y-5">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <div className="flex items-center gap-2">
               <span className="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-bold">
@@ -114,12 +125,12 @@ export default function FlashcardsPage({ topicMastery, onSetMastery }) {
 
           <div
             onClick={() => setFlipped((f) => !f)}
-            className="min-h-[240px] rounded-2xl bg-slate-50 border border-slate-200 p-6 flex flex-col justify-center cursor-pointer hover:border-sky-300 transition"
+            className="min-h-[260px] rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-6 flex flex-col justify-center cursor-pointer hover:border-sky-300 transition"
           >
             {!flipped ? (
               <div className="space-y-3 text-center">
                 <div className="text-xs font-bold text-sky-600 uppercase tracking-wider">
-                  點擊卡片翻面查看擬答與陷阱
+                  點擊卡片翻面查看圖解、擬答與陷阱
                 </div>
                 <h2 className="text-xl font-extrabold text-slate-900">{current.title}</h2>
                 <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-xl mx-auto">
@@ -128,6 +139,9 @@ export default function FlashcardsPage({ topicMastery, onSetMastery }) {
               </div>
             ) : (
               <div className="space-y-4">
+                {/* 視覺圖解區 */}
+                <TopicDiagram topic={current} modInfo={modInfo} />
+
                 <div>
                   <div className="text-xs font-bold text-sky-700 mb-1">📖 核心擬答：</div>
                   <p className="text-sm text-slate-800 leading-relaxed">{current.summary}</p>
@@ -173,7 +187,7 @@ export default function FlashcardsPage({ topicMastery, onSetMastery }) {
               className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-bold bg-[#0B2545] text-white hover:bg-slate-800 cursor-pointer"
             >
               <RotateCw className="w-3.5 h-3.5" />
-              <span>{flipped ? '翻回題目' : '翻面看答案'}</span>
+              <span>{flipped ? '翻回題目' : '翻面看圖解'}</span>
             </button>
 
             <button
