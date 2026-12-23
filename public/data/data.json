@@ -2,7 +2,8 @@
   "meta": {
     "title": "中華電信招考外部 PDF 教材與考古題設定檔",
     "updatedAt": "2026-12-23",
-    "note": "請勿將大型 PDF 放入 Git 儲存庫。將 PDF 上傳至 Cloudflare R2 或 Google Drive 後，更新下方 previewUrl（iframe 嵌入用）與 externalUrl（另開視窗用）。"
+    "r2BaseUrl": "https://pub-e32a32a491654e71b4975b47184ec9c9.r2.dev",
+    "note": "請勿將大型 PDF 放入 Git 儲存庫。上傳至 Cloudflare R2 或 Google Drive 後，更新下方 previewUrl 與 externalUrl。"
   },
   "resources": [
     {
@@ -14,10 +15,10 @@
       "type": "教材講義",
       "tags": ["核心教材", "68考點", "簡答擬答"],
       "provider": "r2",
-      "previewUrl": "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",
-      "externalUrl": "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",
+      "previewUrl": "https://pub-e32a32a491654e71b4975b47184ec9c9.r2.dev/CHT-computer-science.pdf",
+      "externalUrl": "https://pub-e32a32a491654e71b4975b47184ec9c9.r2.dev/CHT-computer-science.pdf",
       "pages": "P.1–P.69",
-      "description": "【範例佔位連結】請將 previewUrl / externalUrl 替換為您上傳至 Cloudflare R2 或 Google Drive (/preview) 的 CHT計算機概論.pdf 連結。"
+      "description": "已掛載至 Cloudflare R2！包含中華電信招考計算機概論全 68 個高頻簡答與實務延伸考點。"
     },
     {
       "id": "pdf-m3-network",
@@ -27,11 +28,11 @@
       "title": "弱項特訓：OSI 七層、TCP 交握揮手、DHCP DORA 與 CSMA 比較",
       "type": "教材講義",
       "tags": ["弱項優先", "OSI", "TCP/IP", "DHCP", "CSMA"],
-      "provider": "gdrive",
-      "previewUrl": "https://drive.google.com/file/d/REPLACE_WITH_FILE_ID/preview",
-      "externalUrl": "https://drive.google.com/file/d/REPLACE_WITH_FILE_ID/view",
+      "provider": "r2",
+      "previewUrl": "https://pub-e32a32a491654e71b4975b47184ec9c9.r2.dev/CHT-computer-science.pdf#page=62",
+      "externalUrl": "https://pub-e32a32a491654e71b4975b47184ec9c9.r2.dev/CHT-computer-science.pdf#page=62",
       "pages": "P.1, P.5, P.36, P.39, P.48–49, P.53, P.62–64, P.68",
-      "description": "對應 W1 首輪精讀清單，含傳輸層交握時序與無線網路隱藏節點解析。"
+      "description": "直接跳轉至第 62 頁 OSI 七層架構，對應 W1 首輪精讀清單。"
     },
     {
       "id": "pdf-m6-swe-db",
@@ -42,10 +43,10 @@
       "type": "教材講義",
       "tags": ["弱項優先", "OS", "資料庫", "Docker", "DevSecOps"],
       "provider": "r2",
-      "previewUrl": "https://your-r2-domain.example.com/cht/module6-swe-db.pdf",
-      "externalUrl": "https://your-r2-domain.example.com/cht/module6-swe-db.pdf",
+      "previewUrl": "https://pub-e32a32a491654e71b4975b47184ec9c9.r2.dev/CHT-computer-science.pdf#page=10",
+      "externalUrl": "https://pub-e32a32a491654e71b4975b47184ec9c9.r2.dev/CHT-computer-science.pdf#page=10",
       "pages": "P.10, P.12–14, P.27, P.31–33, P.35, P.38, P.47, P.54–55",
-      "description": "涵蓋作業系統死結四條件、資料庫三層獨立性與微服務容器化架構。"
+      "description": "直接跳轉至第 10 頁作業系統死結，涵蓋管線化、資料庫三層獨立性與容器化。"
     },
     {
       "id": "pdf-m1-5g-optic",
@@ -56,10 +57,10 @@
       "type": "教材講義",
       "tags": ["高分衝刺", "5G", "O-RAN", "PON", "Wi-Fi 7"],
       "provider": "r2",
-      "previewUrl": "https://your-r2-domain.example.com/cht/module1-5g-optic.pdf",
-      "externalUrl": "https://your-r2-domain.example.com/cht/module1-5g-optic.pdf",
+      "previewUrl": "https://pub-e32a32a491654e71b4975b47184ec9c9.r2.dev/CHT-computer-science.pdf#page=58",
+      "externalUrl": "https://pub-e32a32a491654e71b4975b47184ec9c9.r2.dev/CHT-computer-science.pdf#page=58",
       "pages": "P.2, P.6–7, P.9, P.37, P.40–42, P.56–61, P.65",
-      "description": "中華電信筆試最具鑑別度單元，務必搭配非選情境題練習。"
+      "description": "直接跳轉至第 58 頁 5GC SBA 核心網，中華電信筆試最具鑑別度單元。"
     },
     {
       "id": "pdf-m4-security",
@@ -70,10 +71,10 @@
       "type": "教材講義",
       "tags": ["國營必考", "Zero Trust", "SASE", "FIDO", "SBOM"],
       "provider": "r2",
-      "previewUrl": "https://your-r2-domain.example.com/cht/module4-security.pdf",
-      "externalUrl": "https://your-r2-domain.example.com/cht/module4-security.pdf",
+      "previewUrl": "https://pub-e32a32a491654e71b4975b47184ec9c9.r2.dev/CHT-computer-science.pdf#page=3",
+      "externalUrl": "https://pub-e32a32a491654e71b4975b47184ec9c9.r2.dev/CHT-computer-science.pdf#page=3",
       "pages": "P.3–4, P.28–30, P.46, P.51–52",
-      "description": "遠距辦公零信任轉型與現代身分驗證協定必考重點。"
+      "description": "直接跳轉至第 3 頁零信任架構，含 SASE 與 FIDO 無密碼驗證重點。"
     },
     {
       "id": "pdf-m2-ai",
@@ -84,10 +85,10 @@
       "type": "教材講義",
       "tags": ["最大熱點", "LLM", "RAG", "Transformer", "TAIDE"],
       "provider": "r2",
-      "previewUrl": "https://your-r2-domain.example.com/cht/module2-ai.pdf",
-      "externalUrl": "https://your-r2-domain.example.com/cht/module2-ai.pdf",
+      "previewUrl": "https://pub-e32a32a491654e71b4975b47184ec9c9.r2.dev/CHT-computer-science.pdf#page=16",
+      "externalUrl": "https://pub-e32a32a491654e71b4975b47184ec9c9.r2.dev/CHT-computer-science.pdf#page=16",
       "pages": "P.15–23, P.25, P.50, P.69",
-      "description": "生成式 AI 與企業導入實務情境題高頻素材。"
+      "description": "直接跳轉至第 16 頁 LLM 與 RAG，涵蓋生成式 AI 企業導入實務考點。"
     },
     {
       "id": "pdf-m5-cloud-iot",
@@ -98,38 +99,24 @@
       "type": "教材講義",
       "tags": ["雲端", "IoT", "大數據", "ESG", "PUE"],
       "provider": "r2",
-      "previewUrl": "https://your-r2-domain.example.com/cht/module5-cloud-iot.pdf",
-      "externalUrl": "https://your-r2-domain.example.com/cht/module5-cloud-iot.pdf",
+      "previewUrl": "https://pub-e32a32a491654e71b4975b47184ec9c9.r2.dev/CHT-computer-science.pdf#page=26",
+      "externalUrl": "https://pub-e32a32a491654e71b4975b47184ec9c9.r2.dev/CHT-computer-science.pdf#page=26",
       "pages": "P.8, P.11, P.24, P.26, P.34, P.43–45, P.66–67",
-      "description": "留意 MQTT/CoAP 協定差異、HDFS 128MB 與 PUE 公式。"
+      "description": "直接跳轉至第 26 頁雲端服務模型，含 MQTT/CoAP、HDFS 128MB 與 PUE。"
     },
     {
       "id": "exam-113-cht",
       "module": "all",
       "week": "W5–W7",
-      "chapter": "歷屆考古題與模擬試卷",
+      "chapter": "歷屆考古題與模擬試卷（待上傳擴充）",
       "title": "中華電信近三年計算機概論／網路技術歷屆試題彙編",
       "type": "考古題",
       "tags": ["歷屆試題", "選擇題", "非選申論", "計時演練"],
       "provider": "r2",
       "previewUrl": "https://your-r2-domain.example.com/cht/exams-recent-3yrs.pdf",
       "externalUrl": "https://your-r2-domain.example.com/cht/exams-recent-3yrs.pdf",
-      "pages": "全 24 頁",
-      "description": "建議於 W5 刷題週與 W6–W7 模擬考時段搭配計時器實戰演練。"
-    },
-    {
-      "id": "cheatsheet-w8-sprint",
-      "module": "all",
-      "week": "W8",
-      "chapter": "考前衝刺速查表",
-      "title": "考前最後一週：十大對決表與必背 10 大易錯數字速查單",
-      "type": "速查表",
-      "tags": ["W8衝刺", "必背數字", "考前一夜"],
-      "provider": "r2",
-      "previewUrl": "https://your-r2-domain.example.com/cht/w8-cheatsheet.pdf",
-      "externalUrl": "https://your-r2-domain.example.com/cht/w8-cheatsheet.pdf",
-      "pages": "全 4 頁",
-      "description": "D-7 至 D-1 總複習專用精華濃縮表。"
+      "pages": "待上傳",
+      "description": "日後若有考古題 PDF，上傳至 cht-study-pdfs 後將檔名填入即可使用。"
     }
   ]
 }
